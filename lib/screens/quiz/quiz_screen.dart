@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -156,7 +157,10 @@ class _QuizScreenState extends State<QuizScreen> {
                 child: LinearProgressIndicator(value: progressValue, minHeight: 6),
               ),
               const SizedBox(height: 20),
-              Text(question.questionText, style: AppTextStyles.sectionTitle),
+              Text(question.questionText, style: AppTextStyles.sectionTitle)
+                  .animate(key: ValueKey('q$_currentIndex'))
+                  .fadeIn(duration: 320.ms, curve: Curves.easeOut)
+                  .slideY(begin: 0.18, end: 0, curve: Curves.easeOutCubic),
               const SizedBox(height: 16),
               Expanded(
                 child: ListView.separated(
@@ -168,7 +172,14 @@ class _QuizScreenState extends State<QuizScreen> {
                     isCorrect: index == question.correctOptionIndex,
                     answered: _answered,
                     onTap: () => _selectOption(index),
-                  ),
+                  )
+                      .animate(key: ValueKey('q$_currentIndex-o$index'))
+                      .fadeIn(
+                        delay: (60 * index).ms,
+                        duration: 300.ms,
+                        curve: Curves.easeOut,
+                      )
+                      .slideX(begin: 0.12, end: 0, curve: Curves.easeOutCubic),
                 ),
               ),
               if (_answered) ...[
@@ -196,7 +207,10 @@ class _QuizScreenState extends State<QuizScreen> {
                       Text(question.explanation, style: AppTextStyles.body),
                     ],
                   ),
-                ),
+                )
+                    .animate()
+                    .fadeIn(duration: 280.ms, curve: Curves.easeOut)
+                    .slideY(begin: 0.2, end: 0, curve: Curves.easeOutCubic),
                 const SizedBox(height: 12),
               ],
               SizedBox(
@@ -266,7 +280,9 @@ class _OptionTile extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(14),
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         decoration: BoxDecoration(
           color: backgroundColor ?? AppColors.surface,
@@ -281,7 +297,14 @@ class _OptionTile extends StatelessWidget {
             Expanded(child: Text(text, style: AppTextStyles.body)),
             if (trailingIcon != null) ...[
               const SizedBox(width: 8),
-              Icon(trailingIcon, color: trailingColor, size: 20),
+              Icon(trailingIcon, color: trailingColor, size: 20)
+                  .animate(key: ValueKey(trailingIcon))
+                  .scale(
+                    begin: const Offset(0.4, 0.4),
+                    end: const Offset(1, 1),
+                    duration: 300.ms,
+                    curve: Curves.easeOutBack,
+                  ),
             ],
           ],
         ),

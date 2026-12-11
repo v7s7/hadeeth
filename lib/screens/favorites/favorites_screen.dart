@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/hadith.dart';
@@ -38,7 +39,19 @@ class FavoritesScreen extends StatelessWidget {
                     padding: EdgeInsets.fromLTRB(side + 16, 16, side + 16, 16),
                     itemCount: hadiths.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 12),
-                    itemBuilder: (context, index) => HadithCard(hadith: hadiths[index]),
+                    itemBuilder: (context, index) =>
+                        HadithCard(hadith: hadiths[index])
+                            .animate()
+                            .fadeIn(
+                              delay: (40 * (index % 12)).ms,
+                              duration: 320.ms,
+                              curve: Curves.easeOut,
+                            )
+                            .slideY(
+                              begin: 0.12,
+                              end: 0,
+                              curve: Curves.easeOutCubic,
+                            ),
                   );
           },
         ),

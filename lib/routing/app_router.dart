@@ -40,6 +40,45 @@ CustomTransitionPage<void> _fadePage(
   );
 }
 
+/// انتقال ناعم: تلاشٍ مع انزلاق رأسي خفيف وتكبير طفيف — يمنح إحساسًا راقيًا
+/// وهادئًا عند فتح التفاصيل والاختبارات والصفحات الداخلية (محايد لاتجاه RTL).
+CustomTransitionPage<void> _softPage(GoRouterState state, Widget child) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    transitionDuration: const Duration(milliseconds: 360),
+    reverseTransitionDuration: const Duration(milliseconds: 280),
+    child: child,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.035),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
+
+/// يبني GoRoute يستخدم الانتقال الناعم تلقائيًا.
+GoRoute _softRoute({
+  required String path,
+  required Widget Function(BuildContext, GoRouterState) build,
+}) {
+  return GoRoute(
+    path: path,
+    pageBuilder: (context, state) => _softPage(state, build(context, state)),
+  );
+}
+
 /// خريطة التنقل لكل شاشات التطبيق.
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
@@ -80,39 +119,39 @@ final GoRouter appRouter = GoRouter(
         const Duration(milliseconds: 400),
       ),
     ),
-    GoRoute(
+    _softRoute(
       path: '/login',
-      builder: (context, state) => const LoginScreen(),
+      build: (context, state) => const LoginScreen(),
     ),
-    GoRoute(
+    _softRoute(
       path: '/register',
-      builder: (context, state) => const RegisterScreen(),
+      build: (context, state) => const RegisterScreen(),
     ),
-    GoRoute(
+    _softRoute(
       path: '/hadith/:id',
-      builder: (context, state) => HadithDetailsScreen(
+      build: (context, state) => HadithDetailsScreen(
         hadithId: state.pathParameters['id']!,
       ),
     ),
-    GoRoute(
+    _softRoute(
       path: '/quiz/:id',
-      builder: (context, state) => QuizScreen(
+      build: (context, state) => QuizScreen(
         hadithId: state.pathParameters['id']!,
       ),
     ),
-    GoRoute(
+    _softRoute(
       path: '/category/:id',
-      builder: (context, state) => CategoryHadithsScreen(
+      build: (context, state) => CategoryHadithsScreen(
         categoryId: state.pathParameters['id']!,
       ),
     ),
-    GoRoute(
+    _softRoute(
       path: '/progress',
-      builder: (context, state) => const ProgressScreen(),
+      build: (context, state) => const ProgressScreen(),
     ),
-    GoRoute(
+    _softRoute(
       path: '/inventory',
-      builder: (context, state) => const InventoryScreen(),
+      build: (context, state) => const InventoryScreen(),
     ),
 
     // ── لوحة التحكم ─────────────────────────────────────────────

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -24,6 +25,7 @@ import '../../widgets/section_header.dart';
 import '../../widgets/streak_badge.dart';
 import '../../widgets/xp_progress_bar.dart';
 import '../../widgets/character_avatar.dart';
+import '../../widgets/pressable.dart';
 
 /// الشاشة الرئيسية: الشخصية الترحيبية، السلسلة، الهدف اليومي،
 /// حديث اليوم، والأقسام المختلفة.
@@ -192,7 +194,10 @@ class HomeScreen extends StatelessWidget {
                 ],
 
                 const SizedBox(height: 16),
-              ],
+              ]
+                  .animate(interval: 60.ms)
+                  .fadeIn(duration: 350.ms, curve: Curves.easeOut)
+                  .slideY(begin: 0.08, end: 0, curve: Curves.easeOutCubic),
             );
           },
         ),
@@ -425,7 +430,8 @@ class _HadithOfDayCard extends StatelessWidget {
     final category =
         context.watch<CategoryRepository>().categoryById(hadith.categoryId);
 
-    return Card(
+    return Pressable(
+      child: Card(
       color: AppColors.primary,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
@@ -486,6 +492,7 @@ class _HadithOfDayCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

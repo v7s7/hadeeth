@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../services/local_storage_service.dart';
@@ -81,17 +82,36 @@ class _SplashScreenState extends State<SplashScreen> {
                 size: 120,
                 color: Colors.white54,
               ),
-            ),
+            )
+                .animate()
+                .fadeIn(duration: 600.ms, curve: Curves.easeOut)
+                .scale(
+                  begin: const Offset(0.88, 0.88),
+                  end: const Offset(1, 1),
+                  duration: 700.ms,
+                  curve: Curves.easeOutCubic,
+                )
+                .then()
+                .shimmer(
+                  duration: 1400.ms,
+                  color: Colors.white.withOpacity(0.35),
+                ),
             const SizedBox(height: 16),
             Text(
               'الحديث المهجور',
               style: AppTextStyles.appTitle.copyWith(color: Colors.white),
-            ),
+            )
+                .animate()
+                .fadeIn(delay: 300.ms, duration: 600.ms)
+                .slideY(begin: 0.25, end: 0, curve: Curves.easeOutCubic),
             const SizedBox(height: 8),
             Text(
               'أحاديث صحيحة وسنن منسية',
               style: AppTextStyles.body.copyWith(color: Colors.white70),
-            ),
+            )
+                .animate()
+                .fadeIn(delay: 500.ms, duration: 600.ms)
+                .slideY(begin: 0.4, end: 0, curve: Curves.easeOutCubic),
           ],
         ),
       ),

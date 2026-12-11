@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -6,6 +7,7 @@ import '../../services/category_repository.dart';
 import '../../services/hadith_repository.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
+import '../../widgets/pressable.dart';
 
 // ── Amber accent used only for the terminology button ──────────────────────
 const _kAmber = Color(0xFFB45309);
@@ -96,7 +98,19 @@ class CategoriesScreen extends StatelessWidget {
                   (context, index) {
                     final category = categories[index];
                     final count = repository.byCategory(category.id).length;
-                    return _CategoryCard(category: category, count: count);
+                    return _CategoryCard(category: category, count: count)
+                        .animate()
+                        .fadeIn(
+                          delay: (35 * (index % 12)).ms,
+                          duration: 320.ms,
+                          curve: Curves.easeOut,
+                        )
+                        .slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic)
+                        .scale(
+                          begin: const Offset(0.96, 0.96),
+                          end: const Offset(1, 1),
+                          curve: Curves.easeOutCubic,
+                        );
                   },
                   childCount: categories.length,
                 ),
@@ -200,7 +214,8 @@ class _CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return Pressable(
+      child: Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () => context.push('/category/${category.id}'),
@@ -223,6 +238,7 @@ class _CategoryCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -318,7 +319,10 @@ class _HadithDetailsScreenState extends State<HadithDetailsScreen> {
               ],
             ),
             const SizedBox(height: 16),
-          ],
+          ]
+              .animate(interval: 55.ms)
+              .fadeIn(duration: 360.ms, curve: Curves.easeOut)
+              .slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic),
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
 import '../../services/hadith_repository.dart';
@@ -131,7 +132,14 @@ class _SearchScreenState extends State<SearchScreen> {
                           itemCount: results.length,
                           separatorBuilder: (_, __) => const SizedBox(height: 12),
                           itemBuilder: (context, index) =>
-                              HadithCard(hadith: results[index]),
+                              HadithCard(hadith: results[index])
+                                  .animate(key: ValueKey(results[index].id))
+                                  .fadeIn(duration: 280.ms, curve: Curves.easeOut)
+                                  .slideY(
+                                    begin: 0.08,
+                                    end: 0,
+                                    curve: Curves.easeOutCubic,
+                                  ),
                         ),
                 ),
               ],

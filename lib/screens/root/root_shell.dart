@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../theme/app_colors.dart';
@@ -59,26 +60,27 @@ class _RootShellState extends State<RootShell> {
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
-            activeIcon: Icon(Icons.home),
+            activeIcon: _PopIcon(Icons.home),
             label: 'الرئيسية',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.category_outlined),
-            activeIcon: Icon(Icons.category),
+            activeIcon: _PopIcon(Icons.category),
             label: 'التصنيفات',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.search),
+            activeIcon: _PopIcon(Icons.search),
             label: 'البحث',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.bookmark_outline),
-            activeIcon: Icon(Icons.bookmark),
+            activeIcon: _PopIcon(Icons.bookmark),
             label: 'المفضلة',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
-            activeIcon: Icon(Icons.person),
+            activeIcon: _PopIcon(Icons.person),
             label: 'حسابي',
           ),
         ],
@@ -182,6 +184,26 @@ class _WebSidebar extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// أيقونة التبويب النشط — "تنبض" بتكبير لطيف لحظة اختيارها، مما يمنح
+/// شريط التنقل إحساسًا حيًا ومتجاوبًا عند كل ضغطة.
+class _PopIcon extends StatelessWidget {
+  final IconData icon;
+  const _PopIcon(this.icon);
+
+  @override
+  Widget build(BuildContext context) {
+    return Icon(icon)
+        .animate()
+        .scale(
+          begin: const Offset(0.7, 0.7),
+          end: const Offset(1, 1),
+          duration: 320.ms,
+          curve: Curves.easeOutBack,
+        )
+        .fadeIn(duration: 180.ms);
   }
 }
 

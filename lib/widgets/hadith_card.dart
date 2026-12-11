@@ -8,6 +8,7 @@ import '../services/progress_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import 'abandoned_badge.dart';
+import 'pressable.dart';
 
 /// بطاقة عرض مختصرة لحديث، تُستخدم في القوائم الأفقية والرأسية.
 class HadithCard extends StatelessWidget {
@@ -24,7 +25,8 @@ class HadithCard extends StatelessWidget {
 
     return SizedBox(
       width: width,
-      child: Card(
+      child: Pressable(
+        child: Card(
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: () => context.push('/hadith/${hadith.id}'),
@@ -88,6 +90,7 @@ class HadithCard extends StatelessWidget {
               ],
             ),
           ),
+        ),
         ),
       ),
     );
